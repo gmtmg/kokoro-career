@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="30代のためのメンタルヘルスとキャリア相談サービス。バーンアウト診断、キャリア診断、AI相談で、仕事の悩みをサポートします。">
+    <meta name="keywords" content="メンタルヘルス, キャリア相談, 転職, バーンアウト, 30代, ストレス">
+    <meta name="theme-color" content="#2D6A4F">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="ココロキャリア">
+
+    <!-- OGP -->
+    <meta property="og:title" content="ココロキャリア - 30代のためのメンタルヘルス×キャリア相談">
+    <meta property="og:description" content="バーンアウト診断、キャリア診断、AI相談で仕事の悩みをサポート">
+    <meta property="og:type" content="website">
+
+    <title>ココロキャリア - 30代のためのメンタルヘルス×キャリア相談</title>
+
+    <!-- Favicon (SVG data URI) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ローディング画面 -->
+    <div id="loading" class="loading-screen">
+        <div class="loading-content">
+            <span class="loading-icon">🌱</span>
+            <p>読み込み中...</p>
+        </div>
+    </div>
+
+    <div id="app">
+        <!-- スキップリンク（アクセシビリティ） -->
+        <a href="#home" class="skip-link">メインコンテンツへスキップ</a>
+
+        <!-- ヘッダー -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-icon">🌱</span>
+                    ココロキャリア
+                </h1>
+                <nav class="nav">
+                    <button class="nav-btn active" data-section="home">ホーム</button>
+                    <button class="nav-btn" data-section="check">セルフチェック</button>
+                    <button class="nav-btn" data-section="career">キャリア診断</button>
+                    <button class="nav-btn" data-section="chat">AI相談</button>
+                    <button class="nav-btn" data-section="resources">対処法</button>
+                </nav>
+                <button class="mobile-menu-btn" aria-label="メニュー">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- モバイルナビ -->
+        <nav class="mobile-nav">
+            <button class="nav-btn active" data-section="home">ホーム</button>
+            <button class="nav-btn" data-section="check">セルフチェック</button>
+            <button class="nav-btn" data-section="career">キャリア診断</button>
+            <button class="nav-btn" data-section="chat">AI相談</button>
+            <button class="nav-btn" data-section="resources">対処法</button>
+        </nav>
+
+        <!-- メインコンテンツ -->
+        <main class="main">
+            <!-- ホームセクション -->
+            <section id="home" class="section active">
+                <div class="hero">
+                    <div class="hero-content">
+                        <p class="hero-tag">30代のあなたへ</p>
+                        <h2 class="hero-title">仕事の悩み、<br>ひとりで抱えていませんか？</h2>
+                        <p class="hero-desc">
+                            日本の30代の<strong>86%</strong>が仕事で強いストレスを感じています。<br>
+                            でも<strong>83%</strong>は誰にも相談できていません。
+                        </p>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary" data-action="start-check">
+                                3分でセルフチェック
+                            </button>
+                            <button class="btn btn-secondary" data-action="start-chat">
+                                匿名で相談する
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="stats-card">
+                            <div class="stat">
+                                <span class="stat-number">86%</span>
+                                <span class="stat-label">が強いストレスを感じている</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">70%</span>
+                                <span class="stat-label">がキャリアに不安を持つ</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">83%</span>
+                                <span class="stat-label">が相談できていない</span>
+                            </div>
+                            <p class="stats-source">出典: 厚生労働省労働安全衛生調査、Kakedas調査 2024</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 機能紹介 -->
+                <div class="features">
+                    <h3 class="section-title">あなたをサポートする4つの機能</h3>
+                    <div class="feature-grid">
+                        <div class="feature-card" data-section="check">
+                            <div class="feature-icon">📊</div>
+                            <h4>セルフチェック</h4>
+                            <p>バーンアウト度・ストレスレベルを3分で診断</p>
+                        </div>
+                        <div class="feature-card" data-section="career">
+                            <div class="feature-icon">🎯</div>
+                            <h4>キャリア診断</h4>
+                            <p>転職すべき？今の職場で頑張るべき？を明確化</p>
+                        </div>
+                        <div class="feature-card" data-section="chat">
+                            <div class="feature-icon">💬</div>
+                            <h4>AI相談</h4>
+                            <p>24時間匿名で相談できるAIカウンセラー</p>
+                        </div>
+                        <div class="feature-card" data-section="resources">
+                            <div class="feature-icon">📚</div>
+                            <h4>対処法ガイド</h4>
+                            <p>専門家監修の実践的なセルフケア方法</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ストレス要因 -->
+                <div class="stress-factors">
+                    <h3 class="section-title">30代が抱えるストレス要因TOP5</h3>
+                    <div class="factors-chart">
+                        <div class="factor-bar">
+                            <span class="factor-label">職場の人間関係</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 30.9%"></div>
+                                <span class="bar-value">30.9%</span>
+                            </div>
+                        </div>
+                        <div class="factor-bar">
+                            <span class="factor-label">仕事の量</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 22.8%"></div>
+                                <span class="bar-value">22.8%</span>
+                            </div>
+                        </div>
+                        <div class="factor-bar">
+                            <span class="factor-label">地位・待遇</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 19.9%"></div>
+                                <span class="bar-value">19.9%</span>
+                            </div>
+                        </div>
+                        <div class="factor-bar">
+                            <span class="factor-label">仕事内容</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 15.4%"></div>
+                                <span class="bar-value">15.4%</span>
+                            </div>
+                        </div>
+                        <div class="factor-bar">
+                            <span class="factor-label">上司との関係</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 13.6%"></div>
+                                <span class="bar-value">13.6%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="factors-source">出典: 連合「コロナ禍における職業生活のストレスに関する調査2022」</p>
+                </div>
+            </section>
+
+            <!-- セルフチェックセクション -->
+            <section id="check" class="section">
+                <div class="check-container">
+                    <div class="check-intro" id="check-intro">
+                        <h2>バーンアウト・セルフチェック</h2>
+                        <p class="check-desc">
+                            以下の16項目に答えて、現在のバーンアウト（燃え尽き症候群）リスクを確認しましょう。<br>
+                            所要時間は約3分です。回答は保存されません。
+                        </p>
+                        <div class="check-info">
+                            <div class="info-item">
+                                <span class="info-icon">🔒</span>
+                                <span>完全匿名・データ非保存</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-icon">⏱️</span>
+                                <span>所要時間 約3分</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-icon">📋</span>
+                                <span>16項目の質問</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" id="start-check-btn">診断を開始する</button>
+                    </div>
+
+                    <div class="check-questions" id="check-questions" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress" id="check-progress"></div>
+                        </div>
+                        <p class="question-counter">質問 <span id="current-q">1</span> / 16</p>
+
+                        <div class="question-card" id="question-card">
+                            <p class="question-text" id="question-text"></p>
+                            <div class="answer-options" id="answer-options">
+                                <button class="answer-btn" data-value="0">全くない</button>
+                                <button class="answer-btn" data-value="1">ほとんどない</button>
+                                <button class="answer-btn" data-value="2">時々ある</button>
+                                <button class="answer-btn" data-value="3">よくある</button>
+                                <button class="answer-btn" data-value="4">いつもある</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="check-result" id="check-result" style="display: none;">
+                        <h2>診断結果</h2>
+                        <div class="result-card" id="result-card">
+                            <div class="result-score">
+                                <div class="score-circle" id="score-circle">
+                                    <span class="score-value" id="score-value">0</span>
+                                    <span class="score-label">/ 64</span>
+                                </div>
+                            </div>
+                            <div class="result-level" id="result-level"></div>
+                            <div class="result-description" id="result-description"></div>
+                        </div>
+
+                        <div class="result-breakdown">
+                            <h3>カテゴリ別スコア</h3>
+                            <div class="breakdown-items" id="breakdown-items"></div>
+                        </div>
+
+                        <div class="result-actions">
+                            <h3>おすすめのアクション</h3>
+                            <div class="action-cards" id="action-cards"></div>
+                        </div>
+
+                        <div class="result-share">
+                            <button class="btn btn-secondary" id="save-check-result">結果を画像で保存</button>
+                        </div>
+
+                        <button class="btn btn-secondary" id="retry-check">もう一度診断する</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- キャリア診断セクション -->
+            <section id="career" class="section">
+                <div class="career-container">
+                    <div class="career-intro" id="career-intro">
+                        <h2>キャリア方向性診断</h2>
+                        <p class="career-desc">
+                            今の仕事を続けるべき？転職を考えるべき？<br>
+                            12の質問であなたのキャリア方向性を分析します。
+                        </p>
+                        <div class="career-stats">
+                            <p>30代の転職理由TOP3</p>
+                            <ol>
+                                <li>給与が低かった</li>
+                                <li>仕事内容に不満があった</li>
+                                <li>会社の将来性・安定性への不安</li>
+                            </ol>
+                        </div>
+                        <button class="btn btn-primary" id="start-career-btn">診断を開始する</button>
+                    </div>
+
+                    <div class="career-questions" id="career-questions" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress" id="career-progress"></div>
+                        </div>
+                        <p class="question-counter">質問 <span id="career-current-q">1</span> / 12</p>
+
+                        <div class="question-card" id="career-question-card">
+                            <p class="question-text" id="career-question-text"></p>
+                            <div class="career-answer-options" id="career-answer-options"></div>
+                        </div>
+                    </div>
+
+                    <div class="career-result" id="career-result" style="display: none;">
+                        <h2>キャリア診断結果</h2>
+                        <div class="career-result-card" id="career-result-card">
+                            <div class="career-type" id="career-type"></div>
+                            <div class="career-advice" id="career-advice"></div>
+                        </div>
+
+                        <div class="career-dimensions">
+                            <h3>5つの観点からの分析</h3>
+                            <div class="dimensions-chart" id="dimensions-chart"></div>
+                        </div>
+
+                        <div class="career-next-steps">
+                            <h3>次のステップ</h3>
+                            <div class="next-steps-list" id="next-steps-list"></div>
+                        </div>
+
+                        <div class="result-share">
+                            <button class="btn btn-secondary" id="save-career-result">結果をコピー</button>
+                        </div>
+
+                        <button class="btn btn-secondary" id="retry-career">もう一度診断する</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI相談セクション -->
+            <section id="chat" class="section">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <h2>AI相談ルーム</h2>
+                        <p>匿名で24時間いつでも相談できます。あなたの悩みをお聞かせください。</p>
+                        <div class="chat-notice">
+                            <span class="notice-icon">ℹ️</span>
+                            <span>これはAIによる相談サポートです。深刻な症状がある場合は専門家への相談をおすすめします。</span>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message ai-message">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-content">
+                                <p>こんにちは。ココロキャリアのAI相談アシスタントです。</p>
+                                <p>仕事のストレス、キャリアの悩み、人間関係の問題など、何でもお気軽にお話しください。</p>
+                                <p>まずは、今どんなことで悩んでいますか？</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-suggestions" id="chat-suggestions">
+                        <p>よくある相談:</p>
+                        <div class="suggestion-chips">
+                            <button class="suggestion-chip" data-message="仕事のストレスで眠れない日が続いています">仕事のストレスで眠れない</button>
+                            <button class="suggestion-chip" data-message="転職すべきか悩んでいます">転職すべきか悩んでいる</button>
+                            <button class="suggestion-chip" data-message="上司との関係がうまくいきません">上司との関係に悩んでいる</button>
+                            <button class="suggestion-chip" data-message="やる気が出なくて困っています">やる気が出ない</button>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-container">
+                        <textarea class="chat-input" id="chat-input" placeholder="メッセージを入力..." rows="1"></textarea>
+                        <button class="send-btn" id="send-btn">
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 対処法セクション -->
+            <section id="resources" class="section">
+                <div class="resources-container">
+                    <h2>対処法ガイド</h2>
+                    <p class="resources-desc">あなたの状況に合わせた実践的なセルフケア方法をご紹介します。</p>
+
+                    <div class="resource-categories">
+                        <button class="category-tab active" data-category="stress">ストレス対処</button>
+                        <button class="category-tab" data-category="burnout">バーンアウト予防</button>
+                        <button class="category-tab" data-category="career">キャリア形成</button>
+                        <button class="category-tab" data-category="relationship">人間関係</button>
+                    </div>
+
+                    <div class="resource-content" id="resource-content">
+                        <!-- ストレス対処 -->
+                        <div class="resource-category active" data-category="stress">
+                            <div class="resource-card">
+                                <h3>🧘 マインドフルネス呼吸法</h3>
+                                <p>1日5分から始められるストレス軽減法</p>
+                                <div class="resource-steps">
+                                    <ol>
+                                        <li>楽な姿勢で座り、目を軽く閉じる</li>
+                                        <li>4秒かけて鼻から息を吸う</li>
+                                        <li>4秒間息を止める</li>
+                                        <li>6秒かけて口からゆっくり吐く</li>
+                                        <li>5回繰り返す</li>
+                                    </ol>
+                                </div>
+                                <div class="resource-effect">
+                                    <strong>効果:</strong> 自律神経を整え、不安を軽減
+                                </div>
+                            </div>
+
+                            <div class="resource-card">
+                                <h3>📝 ストレスジャーナリング</h3>
+                                <p>書くことで頭の中を整理する方法</p>
+                                <div class="resource-steps">
+                                    <ol>
+                                        <li>毎日決まった時間に5分間書く</li>
+                                        <li>その日感じたストレスを具体的に書き出す</li>
+                                        <li>そのストレスに対する自分の感情を書く</li>
+                                        <li>対処できることを1つ書く</li>
+                                    </ol>
+                                </div>
+                                <div class="resource-effect">
+                                    <strong>効果:</strong> 感情の整理、問題の客観視
+                                </div>
+                            </div>
+
+                            <div class="resource-card">
+                                <h3>🚶 デスクから離れる習慣</h3>
+                                <p>90分に1回の小休憩で集中力を維持</p>
+                                <div class="resource-steps">
+                                    <ol>
+                                        <li>90分ごとにタイマーをセット</li>
+                                        <li>5分間デスクを離れて歩く</li>
+                                        <li>窓の外を見る、ストレッチをする</li>
+                                        <li>水分補給をしてから戻る</li>
+                                    </ol>
+                                </div>
+                                <div class="resource-effect">
+                                    <strong>効果:</strong> 疲労蓄積の防止、生産性向上
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- バーンアウト予防 -->
+                        <div class="resource-category" data-category="burnout">
+                            <div class="resource-card">
+                                <h3>⚡ エネルギー管理</h3>
+                                <p>時間ではなくエネルギーをマネジメントする</p>
+                                <div class="resource-steps">
+                                    <ol>
+                                        <li>1日のエネルギーレベルを1-10で記録</li>
+                                        <li>エネルギーを消耗するタスクを特定</li>
+                                        <li>高エネルギー時に重要タスクを配置</li>
+                                        <li>回復活動を意図的にスケジュール</li>
+                                    </ol>
+                                </div>
+                                <div class="resource-effect">
+                                    <strong>効果:</strong> 持続可能な働き方の実現
+                                </div>
+                            </div>
+
+                            <div class="resource-card">
+                                <h3>🎯 境界線の設定</h3>
+                                <p>仕事とプライベートの線引きを明確に</p>
+                                <div class="resource-steps">
+                                    <ol>
+                                        <li>退勤時間を決め、守る</li>
+                                        <li>仕事のメール通知を時間外はオフに</li>
+                                        <li>「NO」と言う練習をする</li>
+                                        <li>休日は仕事と関係ない活動を1つ入れる</li>
+                                    </ol>
+                                </div>
+                                <div class="resource-effect">
+                                    <strong>効果:</strong> ワークライフバランスの改善
+                                </div>
+                            </div>
+
+                            <div class="resource-card">
+                                <h3>💤 睡眠の質を上げる</h3>
+                                <p>回復の基盤となる睡眠を整える</p>
+                                <div class="resource-steps">
+                                    <ol>
+                                        <li>就寝90分前にスマホを置く</li>
+                                        <li>寝室の温度を18-22度に</li>
+                                        <li>毎日同じ時間に起床する</li>
+                                        <li>朝起きたら日光を浴びる</li>
+                                    </ol>
+                                </div>
+                                <div class="resource-effect">
+                                    <strong>効果:</strong> 心身の回復力向上
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- キャリア形成 -->
+                        <div class="resource-category" data-category="career">
+                            <div class="resource-card">
+                                <h3>🔍 キャリアの棚卸し</h3>
+                                <p>自分の強み・経験を可視化する</p>
+                                <div class="resource-steps">
+                                    <ol>
+                                        <li>これまでの仕事で達成したことをリスト化</li>
+                                        <li>それぞれで使ったスキルを書き出す</li>
+                                        <li>楽しかった仕事、つらかった仕事を分類</li>
+                                        <li>パターンを見つけ、強みを特定</li>
+                                    </ol>
+                                </div>
+                                <div class="resource-effect">
+                                    <strong>効果:</strong> 自己理解の深化、転職活動の軸作り
+                                </div>
+                            </div>
+
+                            <div class="resource-card">
+                                <h3>📈 市場価値の確認</h3>
+                                <p>客観的に自分の価値を把握する</p>
+                                <div class="resource-steps">
+                                    <ol>
+                                        <li>転職サイトで同じ職種の求人を10件見る</li>
+                                        <li>求められるスキルと年収を比較</li>
+                                        <li>自分に足りないスキルを特定</li>
+                                        <li>3ヶ月で1つスキルを追加する計画を立てる</li>
+                                    </ol>
+                                </div>
+                                <div class="resource-effect">
+                                    <strong>効果:</strong> 適正年収の把握、成長目標の設定
+                                </div>
+                            </div>
+
+                            <div class="resource-card">
+                                <h3>🤝 社外ネットワーク構築</h3>
+                                <p>社内だけでなく外の世界とつながる</p>
+                                <div class="resource-steps">
+                                    <ol>
+                                        <li>月1回、業界の勉強会やイベントに参加</li>
+                                        <li>LinkedInで同業種の人をフォロー</li>
+                                        <li>興味のある会社の人とカジュアル面談</li>
+                                        <li>学んだことをSNSでアウトプット</li>
+                                    </ol>
+                                </div>
+                                <div class="resource-effect">
+                                    <strong>効果:</strong> 視野の拡大、キャリア機会の増加
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 人間関係 -->
+                        <div class="resource-category" data-category="relationship">
+                            <div class="resource-card">
+                                <h3>💬 アサーティブコミュニケーション</h3>
+                                <p>自分も相手も尊重する伝え方</p>
+                                <div class="resource-steps">
+                                    <ol>
+                                        <li>「私は〜と感じる」と主語を自分に</li>
+                                        <li>事実と感情を分けて伝える</li>
+                                        <li>相手を責めず、要望を具体的に</li>
+                                        <li>相手の意見にも耳を傾ける</li>
+                                    </ol>
+                                </div>
+                                <div class="resource-effect">
+                                    <strong>効果:</strong> 対立の減少、相互理解の促進
+                                </div>
+                            </div>
+
+                            <div class="resource-card">
+                                <h3>🛡️ 心理的距離の取り方</h3>
+                                <p>苦手な人との適切な距離感</p>
+                                <div class="resource-steps">
+                                    <ol>
+                                        <li>必要最低限のやり取りに留める</li>
+                                        <li>感情的になりそうな時は一呼吸置く</li>
+                                        <li>相手の行動を変えようとしない</li>
+                                        <li>自分の反応だけコントロールする</li>
+                                    </ol>
+                                </div>
+                                <div class="resource-effect">
+                                    <strong>効果:</strong> ストレスの軽減、エネルギー温存
+                                </div>
+                            </div>
+
+                            <div class="resource-card">
+                                <h3>👥 味方を見つける</h3>
+                                <p>職場に1人でも理解者を作る</p>
+                                <div class="resource-steps">
+                                    <ol>
+                                        <li>信頼できそうな人を観察する</li>
+                                        <li>小さな雑談から関係を築く</li>
+                                        <li>相手の話を聞く姿勢を大切に</li>
+                                        <li>困った時に相談できる関係を目指す</li>
+                                    </ol>
+                                </div>
+                                <div class="resource-effect">
+                                    <strong>効果:</strong> 孤立感の軽減、サポート体制構築
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 専門家相談 -->
+                    <div class="professional-help">
+                        <h3>専門家への相談が必要なサイン</h3>
+                        <ul class="warning-signs">
+                            <li>2週間以上、気分の落ち込みが続く</li>
+                            <li>眠れない、または寝すぎる日が続く</li>
+                            <li>食欲が極端に増減している</li>
+                            <li>自分を傷つけたい気持ちがある</li>
+                            <li>仕事に行けない状態が続く</li>
+                        </ul>
+                        <div class="help-resources">
+                            <a href="https://kokoro.mhlw.go.jp/" target="_blank" rel="noopener" class="help-link">
+                                厚生労働省「こころの耳」
+                            </a>
+                            <a href="tel:0570-064-556" class="help-link">
+                                よりそいホットライン: 0570-064-556
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- フッター -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#" class="footer-link">プライバシーポリシー</a>
+                    <a href="#" class="footer-link">利用規約</a>
+                    <a href="#" class="footer-link">お問い合わせ</a>
+                </div>
+                <p class="footer-note">
+                    本サービスは情報提供を目的としており、医療行為ではありません。<br>
+                    深刻な症状がある場合は、必ず専門家にご相談ください。
+                </p>
+                <p class="copyright">© 2026 ココロキャリア</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- トースト通知 -->
+    <div id="toast" class="toast">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- トップへ戻るボタン -->
+    <button id="back-to-top" class="back-to-top" aria-label="トップへ戻る">
+        <svg viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/>
+        </svg>
+    </button>
+
+    <script src="app.js"></script>
+</body>
+</html>
